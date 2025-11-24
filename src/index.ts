@@ -1,12 +1,13 @@
-import express from "express";
+import express, { Application } from "express";
 import bodyParser from "body-parser";
 import userRoutes from "./routes/user.routes";
-const app = express();
+
+const app: Application = express();
+const PORT: number = 3000;
+
 app.use(bodyParser.json());
+app.use("/api/users", userRoutes);
 
-app.use("/users", userRoutes);
-
-const PORT = 3000;
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
